@@ -30,9 +30,6 @@ dependencies {
    testImplementation("org.springframework.boot:spring-boot-starter-test")
    testImplementation("com.h2database:h2")
    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
-   // Para exportar Excel
-   implementation("org.apache.poi:poi-ooxml:5.2.5")
 }
 
 tasks.withType<Test> {
