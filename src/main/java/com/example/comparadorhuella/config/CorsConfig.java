@@ -10,7 +10,7 @@ public class CorsConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(@NonNull CorsRegistry registry) {
-        registry.addMapping("/**")
+        registry.addMapping("/api/huella/buscar")
             .allowedOrigins(
             "http://localhost:5173",
             "https://huellas.filin.pe",
@@ -19,8 +19,7 @@ public class CorsConfig implements WebMvcConfigurer {
             "https://ffdev.filin.pe",
             "https://ffhype.filin.pe",
             "https://ffvibe.filin.pe")
-            .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-            .allowedHeaders("*")
+            .allowedMethods("POST", "OPTIONS")
             .allowedHeaders("*")
             .allowCredentials(true)
             .maxAge(3600);
