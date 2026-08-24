@@ -1,0 +1,72 @@
+ENDPOINTS NECESARIOS PARA MIGRAR LA LÓGICA DE back-temporal-php A SPRING BOOT
+
+
+LISTO
+# 1. Autenticación y Sesión
+- POST /login
+  - Recibe usuario y contraseña, inicia sesión y crea sesión de usuario.
+
+LISTO
+# 2. Fechas de eventos
+- GET /dates
+  - Devuelve la lista de fechas de eventos (id, name, event_date).
+
+LISTO
+# 3. Reportes de canjes por barra (Hype/Vibe)
+- GET /report/persona
+  - Parámetros: date_id, typeBar
+  - Devuelve resumen por persona (nombre, apellido, total canjeado).
+- GET /report/producto
+  - Parámetros: date_id, typeBar
+  - Devuelve resumen por producto (producto, total canjeado).
+- GET /report/detalle
+  - Parámetros: date_id, typeBar
+  - Devuelve detalle de canjes (nombre, apellido, producto, cantidad, fecha y hora).
+- GET /report/rol
+  - Parámetros: date_id, typeBar
+  - Devuelve resumen por rol (Socios disgregado, otros acumulado).
+
+
+
+# 4. Exportaciones Excel
+- GET /export/persona
+  - Parámetros: date_id, typeBar
+  - Devuelve archivo Excel con resumen por persona.
+- GET /export/producto
+  - Parámetros: date_id, typeBar
+  - Devuelve archivo Excel con resumen por producto.
+- GET /export/detalle
+  - Parámetros: date_id, typeBar
+  - Devuelve archivo Excel con detalle de canjes.
+- GET /export/rol
+  - Parámetros: date_id, typeBar
+  - Devuelve archivo Excel con resumen por rol.
+
+# 5. Reportes de ingresos antes de las 11:30 p.m. (DB secundaria)
+- GET /report/ingresos/acumulado
+  - Parámetros: date_id
+  - Devuelve reporte acumulado de ingresos por persona antes de las 11:30 p.m.
+- GET /report/ingresos/detalle
+  - Parámetros: date_id
+  - Devuelve reporte detallado de ingresos antes de las 11:30 p.m.
+
+# 6. Consideraciones de conexión a base de datos
+- Se requiere conexión a dos bases de datos:
+  - comercio_filin (principal)
+  - comercio_filin_reader (secundaria, solo lectura para reportes de ingresos)
+
+# 7. Seguridad
+- Todos los endpoints deben requerir autenticación (token JWT o sesión Spring Security).
+
+# 8. Parámetros comunes
+- date_id: ID del evento
+- typeBar: 1 (Hype), 2 (Vibe)
+
+# 9. Observaciones
+- Los endpoints de exportación deben devolver archivos Excel (Content-Type: application/vnd.ms-excel).
+- Los endpoints de reporte pueden devolver JSON para ser consumidos por el frontend.
+- La lógica de roles y acumulados debe replicar la de los PHP.
+
+---
+
+Este listado cubre toda la lógica de los archivos PHP analizados y la separación de bases de datos. Si necesitas el detalle de los modelos o ejemplos de DTOs, avísame.
