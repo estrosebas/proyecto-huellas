@@ -185,6 +185,7 @@ onMounted(() => {
             text
             rounded
             size="small"
+            style="color: var(--lab-text-secondary)"
             :aria-label="darkMode ? 'Activar tema claro' : 'Activar tema oscuro'"
             @click="toggleTheme"
           >
