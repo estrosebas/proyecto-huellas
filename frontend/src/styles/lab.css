@@ -25,23 +25,69 @@
 }
 
 .dark-lab {
-  --lab-bg: #0f1216;
-  --lab-surface: #161a20;
-  --lab-surface-subtle: #1d222b;
-  --lab-stage: #090c10;
-  --lab-border: rgba(241, 245, 249, 0.09);
-  --lab-border-strong: rgba(241, 245, 249, 0.16);
+  --lab-bg: #0b0e13;
+  --lab-surface: #12161f;
+  --lab-surface-subtle: #181e29;
+  --lab-stage: #07090d;
+  --lab-border: rgba(226, 232, 240, 0.085);
+  --lab-border-strong: rgba(226, 232, 240, 0.16);
   --lab-text: #f1f5f9;
-  --lab-text-secondary: #94a3b8;
-  --lab-text-muted: #64748b;
-  --lab-accent: #14b8a6;
-  --lab-accent-soft: rgba(20, 184, 166, 0.14);
+  --lab-text-secondary: #9aa7bd;
+  --lab-text-muted: #68768f;
+  --lab-accent: #2dd4bf;
+  --lab-accent-soft: rgba(45, 212, 191, 0.14);
   --lab-danger: #fb7185;
-  --lab-danger-soft: rgba(251, 113, 133, 0.14);
+  --lab-danger-soft: rgba(251, 113, 133, 0.15);
   --lab-warning: #f59e0b;
-  --lab-warning-soft: rgba(245, 158, 11, 0.14);
+  --lab-warning-soft: rgba(245, 158, 11, 0.15);
   --lab-success: #34d399;
-  --lab-success-soft: rgba(52, 211, 153, 0.14);
+  --lab-success-soft: rgba(52, 211, 153, 0.15);
+  color-scheme: dark;
+}
+
+.dark-lab .p-datatable-table,
+.dark-lab .p-datatable-thead > tr > th,
+.dark-lab .p-datatable-tbody > tr {
+  background: transparent;
+  border-color: var(--lab-border);
+}
+
+.dark-lab .p-datatable-thead > tr > th {
+  color: var(--lab-text-muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.dark-lab .p-datatable-tbody > tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.dark-lab .p-tablist-tab-list {
+  background: transparent;
+  border-color: var(--lab-border);
+}
+
+.dark-lab .p-drawer {
+  background: var(--lab-surface);
+  border-left: 1px solid var(--lab-border-strong);
+}
+
+.dark-lab ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark-lab ::-webkit-scrollbar-track {
+  background: var(--lab-bg);
+}
+
+.dark-lab ::-webkit-scrollbar-thumb {
+  background: #252e3f;
+  border-radius: 4px;
+}
+
+.dark-lab ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }
 
 *,

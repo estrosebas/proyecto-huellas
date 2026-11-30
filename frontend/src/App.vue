@@ -21,7 +21,7 @@ import type { LabOverviewDto } from '@/types/lab'
 
 const route = useRoute()
 const overview = ref<LabOverviewDto | null>(null)
-const darkMode = ref(false)
+const darkMode = ref(true)
 
 const pageTitle = computed(() => String(route.meta.title || 'FingerLab'))
 
@@ -51,10 +51,8 @@ watch(
 
 onMounted(() => {
   const saved = localStorage.getItem('fingerlab-theme')
-  if (saved === 'dark') {
-    darkMode.value = true
-    document.documentElement.classList.add('dark-lab')
-  }
+  darkMode.value = saved !== 'light'
+  document.documentElement.classList.toggle('dark-lab', darkMode.value)
   refreshOverview()
 })
 </script>
