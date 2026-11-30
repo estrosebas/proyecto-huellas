@@ -1123,8 +1123,17 @@ public class LabExperimentService {
 
     private long resolveDatabaseFileSize() {
         try {
-            Path p = Path.of(dbPath).toAbsolutePath().normalize();
-            return Files.exists(p) ? Files.size(p) : 0L;
+            Path base = Path.of(dbPath).toAbsolutePath().normalize();
+            long total = Files.exists(base) ? Files.size(base) : 0L;
+            Path wal = Path.of(base + "-wal");
+            Path shm = Path.of(base + "-shm");
+            if (Files.exists(wal)) {
+                total += Files.size(wal);
+            }
+            if (Files.exists(shm)) {
+                total += Files.size(shm);
+            }
+            return total;
         } catch (Exception e) {
             return 0L;
         }
