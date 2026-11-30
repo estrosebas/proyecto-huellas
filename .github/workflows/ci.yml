@@ -1,0 +1,112 @@
+name: FingerLab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (Vue 3 + PrimeVue)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck and build production bundle
+        run: npm run build:check
+
+      - name: Upload compiled frontend bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 7
+
+  backend-and-jar:
+    name: Backend, SQLite Tests & Single JAR
+    runs-on: ubuntu-latest
+    needs: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download compiled frontend bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Run unit & SQLite integration tests and build Fat JAR
+        run: ./gradlew check bootJar -PusePrebuiltFrontend=true --no-daemon
+
+      - name: Smoke test runnable Fat JAR
+        run: |
+          JAR_FILE=$(ls build/libs/fingerlab-*.jar | head -n 1)
+          echo "Testing runnable JAR: $JAR_FILE"
+          java -jar "$JAR_FILE" \
+            --server.port=18086 \
+            --fingerlab.db.path=/tmp/fingerlab-ci.db &
+          APP_PID=$!
+          trap 'kill $APP_PID || true' EXIT
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:18086/api/lab/health > /tmp/health.json; then
+              break
+            fi
+            sleep 1
+          done
+
+          cat /tmp/health.json
+          grep -q '"status":"UP"' /tmp/health.json
+
+          curl -sf http://127.0.0.1:18086/ | grep -q 'FingerLab'
+          curl -sf http://127.0.0.1:18086/datasets | grep -q 'FingerLab'
+          curl -sf http://127.0.0.1:18086/api/lab/overview | grep -q '"totalSamples":6'
+          echo "Fat JAR smoke test passed."
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-test-report
+          path: build/reports/tests/test
+          retention-days: 7
+
+      - name: Upload executable FingerLab JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: fingerlab-jar
+          path: build/libs/fingerlab-*.jar
+          retention-days: 14
