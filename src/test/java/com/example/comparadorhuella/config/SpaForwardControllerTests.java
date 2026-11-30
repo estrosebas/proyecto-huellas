@@ -21,7 +21,7 @@ class SpaForwardControllerTests {
 
     @Test
     void forwardsAllFingerLabClientRoutesToIndexHtml() throws Exception {
-        for (String route : new String[] {"/datasets", "/augment", "/compare", "/search", "/experiments"}) {
+        for (String route : new String[] {"/datasets", "/augment", "/compare", "/search", "/experiments", "/cicd"}) {
             mockMvc.perform(get(route))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("/index.html"));
