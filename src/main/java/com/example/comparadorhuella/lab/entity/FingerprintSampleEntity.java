@@ -57,6 +57,12 @@ public class FingerprintSampleEntity {
     @Column(name = "height", nullable = false)
     private int height;
 
+    @Column(name = "template_width", nullable = false)
+    private int templateWidth;
+
+    @Column(name = "template_height", nullable = false)
+    private int templateHeight;
+
     @Column(name = "dpi", nullable = false)
     private double dpi = 500.0;
 
@@ -136,6 +142,12 @@ public class FingerprintSampleEntity {
 
     public int getHeight() { return height; }
     public void setHeight(int height) { this.height = height; }
+
+    public int getTemplateWidth() { return templateWidth; }
+    public void setTemplateWidth(int templateWidth) { this.templateWidth = templateWidth; }
+
+    public int getTemplateHeight() { return templateHeight; }
+    public void setTemplateHeight(int templateHeight) { this.templateHeight = templateHeight; }
 
     public double getDpi() { return dpi; }
     public void setDpi(double dpi) { this.dpi = dpi; }

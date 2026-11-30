@@ -26,6 +26,8 @@ public interface FingerprintSampleRepository extends JpaRepository<FingerprintSa
         String getOriginalFormat();
         int getWidth();
         int getHeight();
+        int getTemplateWidth();
+        int getTemplateHeight();
         double getDpi();
         String getTemplateVersion();
         int getTemplateMemoryBytes();
@@ -80,6 +82,8 @@ public interface FingerprintSampleRepository extends JpaRepository<FingerprintSa
             s.originalFormat AS originalFormat,
             s.width AS width,
             s.height AS height,
+            s.templateWidth AS templateWidth,
+            s.templateHeight AS templateHeight,
             s.dpi AS dpi,
             s.templateVersion AS templateVersion,
             s.templateMemoryBytes AS templateMemoryBytes,
