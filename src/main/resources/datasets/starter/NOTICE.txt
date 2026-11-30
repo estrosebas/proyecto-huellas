@@ -1,0 +1,11 @@
+FingerLab Bundled Starter Fingerprint Corpus
+=============================================
+
+Files:
+- 101_1.png (from SourceAFIS probe.png)
+- 101_2.png (from SourceAFIS matching.png - genuine pair of 101_1)
+- 102_1.png (from SourceAFIS nonmatching.png - impostor)
+- 103_1.png (from SourceAFIS wsq-converted.png - additional subject)
+
+Source: https://github.com/robertvazan/sourceafis-java
+License: Apache License 2.0
