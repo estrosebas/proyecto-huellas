@@ -44,6 +44,16 @@ const effectiveHeight = computed(() => Math.max(1, props.imageHeight || 300))
 const tplW = computed(() => Math.max(1, props.templateWidth || effectiveWidth.value))
 const tplH = computed(() => Math.max(1, props.templateHeight || effectiveHeight.value))
 
+const displayBox = computed(() => {
+  const maxH = Math.max(180, props.maxHeight - 24)
+  const maxW = 460
+  const scale = Math.min(maxW / effectiveWidth.value, maxH / effectiveHeight.value)
+  return {
+    w: Math.max(120, Math.round(effectiveWidth.value * scale)),
+    h: Math.max(120, Math.round(effectiveHeight.value * scale))
+  }
+})
+
 const activeImageSrc = computed(() => {
   if (activeLayer.value !== 'original' && props.layers && props.layers[activeLayer.value]) {
     return props.layers[activeLayer.value]
@@ -172,8 +182,9 @@ const bifurcationCount = computed(() => props.minutiae.filter((m) => m.type === 
       <div class="fp-stage-inner" :style="{ transform: `scale(${zoom})`, transformOrigin: 'center center' }">
         <svg
           :viewBox="`0 0 ${effectiveWidth} ${effectiveHeight}`"
+          :width="displayBox.w"
+          :height="displayBox.h"
           class="fp-svg"
-          :style="{ maxHeight: `${maxHeight - 24}px` }"
         >
           <image
             :href="activeImageSrc"

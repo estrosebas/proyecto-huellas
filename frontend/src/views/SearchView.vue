@@ -14,7 +14,7 @@ import TabList from 'primevue/tablist'
 import Tab from 'primevue/tab'
 import TabPanels from 'primevue/tabpanels'
 import TabPanel from 'primevue/tabpanel'
-import { GitCompareArrows, Search } from 'lucide-vue-next'
+import { GitCompareArrows, Search, Upload } from 'lucide-vue-next'
 import { fileToBase64, labApi } from '@/api/labApi'
 import {
   defaultAugmentationConfig,
@@ -35,7 +35,8 @@ const datasets = ref<DatasetDto[]>([])
 
 const probeSampleId = ref<number | null>(route.query.probeId ? Number(route.query.probeId) : null)
 const probeUploadBase64 = ref<string | null>(null)
-const targetDatasetId = ref<number | null>(null)
+const probeUploadName = ref<string | null>(null)
+const targetDatasetId = ref<number>(0)
 const includeAugmented = ref<boolean>(true)
 const excludeSelf = ref<boolean>(true)
 const threshold = ref<number>(40)
@@ -49,6 +50,7 @@ const result = ref<IdentifyResponse | null>(null)
 // Legacy /api/huella/buscar console
 const legacySampleId = ref<number | null>(null)
 const legacyUploadBase64 = ref<string | null>(null)
+const legacyUploadName = ref<string | null>(null)
 const legacyLoading = ref(false)
 const legacyStatus = ref<string | null>(null)
 const legacyResponseJson = ref<string | null>(null)
@@ -61,7 +63,7 @@ const sampleOptions = computed(() =>
 )
 
 const datasetOptions = computed(() => [
-  { label: 'Toda la base SQLite', value: null },
+  { label: 'Toda la base SQLite', value: 0 },
   ...datasets.value.map((d) => ({ label: `${d.name} (${d.totalCount})`, value: d.id }))
 ])
 
@@ -69,6 +71,7 @@ async function onUploadProbe(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
   if (!file) return
   probeUploadBase64.value = await fileToBase64(file)
+  probeUploadName.value = file.name
   probeSampleId.value = null
 }
 
@@ -76,6 +79,7 @@ async function onUploadLegacy(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
   if (!file) return
   legacyUploadBase64.value = await fileToBase64(file)
+  legacyUploadName.value = file.name
   legacySampleId.value = null
 }
 
@@ -90,7 +94,7 @@ async function runSearch() {
       probeSampleId: probeSampleId.value,
       probeImageBase64: probeUploadBase64.value,
       probeAugmentation: applyProbeAug.value ? probeAug.value : null,
-      datasetId: targetDatasetId.value,
+      datasetId: targetDatasetId.value > 0 ? targetDatasetId.value : null,
       includeAugmented: includeAugmented.value,
       excludeSelf: excludeSelf.value,
       threshold: threshold.value,
@@ -171,9 +175,13 @@ onMounted(async () => {
                     optionValue="value"
                     filter
                     size="small"
-                    @update:modelValue="probeUploadBase64 = null"
+                    @update:modelValue="probeUploadBase64 = null; probeUploadName = null"
                   />
-                  <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" class="mini-file" @change="onUploadProbe" />
+                  <label class="lab-file-btn">
+                    <Upload :size="14" :stroke-width="1.6" />
+                    <span>{{ probeUploadName || 'O subir imagen local (.png / .tif / .bmp)' }}</span>
+                    <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" @change="onUploadProbe" />
+                  </label>
                 </div>
 
                 <div class="stack-12">
@@ -361,9 +369,13 @@ onMounted(async () => {
                 optionValue="value"
                 filter
                 size="small"
-                @update:modelValue="legacyUploadBase64 = null"
+                @update:modelValue="legacyUploadBase64 = null; legacyUploadName = null"
               />
-              <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" class="mini-file" @change="onUploadLegacy" />
+              <label class="lab-file-btn">
+                <Upload :size="14" :stroke-width="1.6" />
+                <span>{{ legacyUploadName || 'O subir imagen de huella local' }}</span>
+                <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" @change="onUploadLegacy" />
+              </label>
 
               <div>
                 <Button label="Invocar POST /api/huella/buscar" :loading="legacyLoading" @click="testLegacyEndpoint">

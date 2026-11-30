@@ -129,15 +129,15 @@ onMounted(loadData)
                 </p>
               </div>
 
-              <div class="row-between">
-                <div class="row-12">
+              <div class="row-between" style="gap: 16px">
+                <div class="row-12" style="gap: 18px">
                   <Select
                     v-model="selectedDatasetId"
                     :options="datasetOptions"
                     optionLabel="label"
                     optionValue="value"
                     size="small"
-                    style="width: 300px"
+                    style="width: 290px"
                     placeholder="Selecciona un dataset"
                   />
 
@@ -149,9 +149,9 @@ onMounted(loadData)
                     <Slider v-model="threshold" :min="0" :max="100" :step="1" />
                   </div>
 
-                  <div style="width: 140px">
+                  <div style="width: 132px; flex-shrink: 0">
                     <div style="font-size: 11px; color: var(--lab-text-secondary); margin-bottom: 4px">Máx. impostores</div>
-                    <InputNumber v-model="maxImpostorPairs" :min="20" :max="2000" size="small" style="width: 100%" />
+                    <InputNumber v-model="maxImpostorPairs" :min="20" :max="2000" size="small" />
                   </div>
 
                   <label class="row-8" style="font-size: 12px; color: var(--lab-text-secondary); cursor: pointer">

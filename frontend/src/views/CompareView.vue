@@ -6,7 +6,7 @@ import Button from 'primevue/button'
 import Select from 'primevue/select'
 import Slider from 'primevue/slider'
 import ToggleSwitch from 'primevue/toggleswitch'
-import { ArrowLeftRight, GitCompareArrows } from 'lucide-vue-next'
+import { ArrowLeftRight, GitCompareArrows, Upload } from 'lucide-vue-next'
 import MatchPairingStage from '@/components/MatchPairingStage.vue'
 import { fileToBase64, labApi } from '@/api/labApi'
 import {
@@ -26,7 +26,9 @@ const candidateSampleId = ref<number | null>(
   route.query.candidateId ? Number(route.query.candidateId) : null
 )
 const probeUploadBase64 = ref<string | null>(null)
+const probeUploadName = ref<string | null>(null)
 const candidateUploadBase64 = ref<string | null>(null)
+const candidateUploadName = ref<string | null>(null)
 
 const threshold = ref<number>(40)
 const saveExperiment = ref<boolean>(true)
@@ -47,6 +49,7 @@ async function onUploadProbe(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
   if (!file) return
   probeUploadBase64.value = await fileToBase64(file)
+  probeUploadName.value = file.name
   probeSampleId.value = null
 }
 
@@ -54,6 +57,7 @@ async function onUploadCandidate(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
   if (!file) return
   candidateUploadBase64.value = await fileToBase64(file)
+  candidateUploadName.value = file.name
   candidateSampleId.value = null
 }
 
@@ -64,6 +68,9 @@ function swapSpecimens() {
   const tmpB64 = probeUploadBase64.value
   probeUploadBase64.value = candidateUploadBase64.value
   candidateUploadBase64.value = tmpB64
+  const tmpName = probeUploadName.value
+  probeUploadName.value = candidateUploadName.value
+  candidateUploadName.value = tmpName
 }
 
 async function runCompare() {
@@ -123,9 +130,13 @@ onMounted(async () => {
             filter
             size="small"
             placeholder="Seleccionar muestra SQLite"
-            @update:modelValue="probeUploadBase64 = null"
+            @update:modelValue="probeUploadBase64 = null; probeUploadName = null"
           />
-          <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" class="mini-file" @change="onUploadProbe" />
+          <label class="lab-file-btn">
+            <Upload :size="14" :stroke-width="1.6" />
+            <span>{{ probeUploadName || 'O subir imagen sonda local' }}</span>
+            <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" @change="onUploadProbe" />
+          </label>
         </div>
 
         <div style="display: flex; align-items: center; justify-content: center; padding-top: 22px">
@@ -144,9 +155,13 @@ onMounted(async () => {
             filter
             size="small"
             placeholder="Seleccionar muestra SQLite"
-            @update:modelValue="candidateUploadBase64 = null"
+            @update:modelValue="candidateUploadBase64 = null; candidateUploadName = null"
           />
-          <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" class="mini-file" @change="onUploadCandidate" />
+          <label class="lab-file-btn">
+            <Upload :size="14" :stroke-width="1.6" />
+            <span>{{ candidateUploadName || 'O subir imagen candidata local' }}</span>
+            <input type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" @change="onUploadCandidate" />
+          </label>
         </div>
       </div>
 

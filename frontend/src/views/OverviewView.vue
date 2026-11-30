@@ -292,24 +292,25 @@ onMounted(load)
   width: 100%;
   text-align: left;
   padding: 12px;
-  background: var(--lab-surface-subtle);
+  background-color: var(--lab-surface-subtle);
   border: 1px solid var(--lab-border);
   border-radius: var(--lab-radius-control);
   cursor: pointer;
   color: var(--lab-text);
+  font-family: var(--lab-font-sans);
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .action-tile:hover {
   border-color: var(--lab-accent);
-  background: var(--lab-surface);
+  background-color: var(--lab-surface);
 }
 
 .action-tile-icon {
   width: 32px;
   height: 32px;
   border-radius: 7px;
-  background: var(--lab-surface);
+  background-color: var(--lab-surface);
   border: 1px solid var(--lab-border);
   display: grid;
   place-items: center;
@@ -325,6 +326,7 @@ onMounted(load)
 .action-tile-title {
   font-size: 13px;
   font-weight: 500;
+  color: var(--lab-text);
 }
 
 .action-tile-desc {

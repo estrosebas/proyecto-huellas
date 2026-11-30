@@ -48,11 +48,11 @@ const importMaxSamples = ref<number>(40)
 const loadingSamples = ref(false)
 
 // Filters
-const selectedDatasetId = ref<number | null>(
-  route.query.datasetId ? Number(route.query.datasetId) : null
+const selectedDatasetId = ref<number>(
+  route.query.datasetId ? Number(route.query.datasetId) : 0
 )
 const filterAugmented = ref<string>('all')
-const selectedSubject = ref<string | null>(null)
+const selectedSubject = ref<string>('ALL')
 const searchQuery = ref('')
 
 // Inspector Drawer
@@ -71,7 +71,7 @@ const uploadFiles = ref<File[]>([])
 const uploading = ref(false)
 
 const datasetFilterOptions = computed(() => [
-  { label: 'Todos los datasets', value: null },
+  { label: 'Todos los datasets', value: 0 },
   ...datasets.value.map((d) => ({
     label: `${d.name} (${d.totalCount})`,
     value: d.id
@@ -79,7 +79,7 @@ const datasetFilterOptions = computed(() => [
 ])
 
 const subjectFilterOptions = computed(() => [
-  { label: 'Todos los sujetos', value: null },
+  { label: 'Todos los sujetos', value: 'ALL' },
   ...subjects.value.map((s) => ({ label: `Sujeto ${s}`, value: s }))
 ])
 
@@ -113,14 +113,16 @@ async function loadSamples() {
   try {
     const aug =
       filterAugmented.value === 'orig' ? false : filterAugmented.value === 'aug' ? true : null
+    const dsParam = selectedDatasetId.value > 0 ? selectedDatasetId.value : null
+    const subParam = selectedSubject.value !== 'ALL' ? selectedSubject.value : null
     const [list, subs] = await Promise.all([
       labApi.listSamples({
-        datasetId: selectedDatasetId.value,
+        datasetId: dsParam,
         augmented: aug,
-        subjectCode: selectedSubject.value,
+        subjectCode: subParam,
         query: searchQuery.value || null
       }),
-      labApi.listSubjects(selectedDatasetId.value)
+      labApi.listSubjects(dsParam)
     ])
     samples.value = list
     subjects.value = subs
@@ -161,7 +163,7 @@ async function removeDataset(ds: DatasetDto) {
   try {
     await labApi.deleteDataset(ds.id)
     toast.add({ severity: 'info', summary: 'Dataset eliminado', detail: ds.name, life: 3000 })
-    if (selectedDatasetId.value === ds.id) selectedDatasetId.value = null
+    if (selectedDatasetId.value === ds.id) selectedDatasetId.value = 0
     await Promise.all([loadCatalogAndDatasets(), loadSamples(), refreshOverview?.()])
   } catch (err) {
     toast.add({ severity: 'error', summary: 'Error', detail: String((err as Error).message), life: 4000 })
@@ -395,7 +397,7 @@ onMounted(async () => {
                   <template #icon><RefreshCw :size="14" :stroke-width="1.6" /></template>
                 </Button>
                 <Button
-                  v-if="selectedDatasetId"
+                  v-if="selectedDatasetId > 0"
                   size="small"
                   severity="danger"
                   outlined
@@ -587,8 +589,10 @@ onMounted(async () => {
 
           <div class="hex-box mono">{{ inspectedSample.templateHexPreview }}</div>
 
-          <div class="row-8" style="padding-top: 6px; border-top: 1px solid var(--lab-border)">
-            <InputNumber v-model="reextractDpi" :min="150" :max="1200" size="small" suffix=" DPI" style="width: 130px" />
+          <div class="row-12" style="padding-top: 8px; border-top: 1px solid var(--lab-border)">
+            <div style="width: 132px; flex-shrink: 0">
+              <InputNumber v-model="reextractDpi" :min="150" :max="1200" size="small" suffix=" DPI" />
+            </div>
             <Button
               size="small"
               severity="secondary"
