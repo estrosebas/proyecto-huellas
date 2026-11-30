@@ -23,7 +23,7 @@ Mini laboratorio biométrico de huellas dactilares construido sobre **SourceAFIS
 
 - **Interfaz Dark-First (Vue 3 + PrimeVue 4):** Tema oscuro tipo laboratorio biométrico activo por defecto (con botón para alternar a tema claro), gráficos SVG, retícula de coordenadas y cero dependencias externas al empaquetarse dentro del JAR.
 - **Simulador CI/CD interactivo (`/cicd`):** Consola mock persistida en SQLite pensada para evaluación docente, que permite disparar en vivo 4 escenarios (*Green Build*, *Release CD Tag*, *Fallo en test biométrico* y *Fallo TypeScript*), ver los logs de las 6 etapas (con sonda biométrica real SourceAFIS), descargar el reporte JSON e inspeccionar los workflows reales `.github/workflows/ci.yml` y `release.yml`.
-- **Presentación ejecutiva:** Deck de 12 diapositivas en tema oscuro listo para exponer en [docs/FingerLab-Presentacion.pptx](docs/FingerLab-Presentacion.pptx).
+- **Presentación ejecutiva:** Deck de 12 diapositivas en tema oscuro listo para exponer en [ppt/FingerLab-Presentacion.pptx](ppt/FingerLab-Presentacion.pptx).
 
 ## Requisitos
 
