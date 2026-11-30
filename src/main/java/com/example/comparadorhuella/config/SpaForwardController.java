@@ -15,7 +15,8 @@ public class SpaForwardController {
         "/augment",
         "/compare",
         "/search",
-        "/experiments"
+        "/experiments",
+        "/cicd"
     })
     public String forwardSpaRoutes() {
         return "forward:/index.html";

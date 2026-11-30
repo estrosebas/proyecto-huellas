@@ -72,6 +72,10 @@ val buildFrontend by tasks.registering(Exec::class) {
 
 tasks.named<ProcessResources>("processResources") {
 	dependsOn(buildFrontend)
+	from(layout.projectDirectory.dir(".github/workflows")) {
+		include("*.yml", "*.yaml")
+		into("workflows")
+	}
 	if (!skipFrontend.get()) {
 		from(frontendDistDir) {
 			into("static")

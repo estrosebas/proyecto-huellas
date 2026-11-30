@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 import com.example.comparadorhuella.entity.RoleEntity;
 import com.example.comparadorhuella.entity.User;
+import com.example.comparadorhuella.lab.dto.CicdDtos;
 import com.example.comparadorhuella.lab.entity.DatasetEntity;
 import com.example.comparadorhuella.lab.entity.FingerprintSampleEntity;
 import com.example.comparadorhuella.lab.model.AugmentationConfig;
@@ -33,6 +34,7 @@ public class StarterDatasetSeeder implements ApplicationRunner {
     private final DatasetManagementService datasetManagementService;
     private final FingerprintAugmentationService augmentationService;
     private final UserRepository userRepository;
+    private final MockCicdService mockCicdService;
     private final boolean seedStarter;
 
     @PersistenceContext
@@ -44,12 +46,14 @@ public class StarterDatasetSeeder implements ApplicationRunner {
             DatasetManagementService datasetManagementService,
             FingerprintAugmentationService augmentationService,
             UserRepository userRepository,
+            MockCicdService mockCicdService,
             @Value("${fingerlab.seed-starter-dataset:true}") boolean seedStarter) {
         this.datasetRepository = datasetRepository;
         this.sampleRepository = sampleRepository;
         this.datasetManagementService = datasetManagementService;
         this.augmentationService = augmentationService;
         this.userRepository = userRepository;
+        this.mockCicdService = mockCicdService;
         this.seedStarter = seedStarter;
     }
 
@@ -123,6 +127,16 @@ public class StarterDatasetSeeder implements ApplicationRunner {
                 demoUser.setRole(User.Role.USER);
                 userRepository.save(demoUser);
             }
+        }
+        if (mockCicdService.listRuns().isEmpty()) {
+            mockCicdService.triggerRun(new CicdDtos.TriggerCicdRequest(
+                "CI",
+                "push",
+                "main",
+                "chore(init): initial verified FingerLab dark build",
+                "GREEN_PASS",
+                "fingerlab-bot"
+            ));
         }
         log.info("FingerLab starter dataset ready ({} samples).", sampleRepository.count());
     }
