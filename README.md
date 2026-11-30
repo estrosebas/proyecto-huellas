@@ -21,6 +21,10 @@ Mini laboratorio biométrico de huellas dactilares construido sobre **SourceAFIS
   - Identificación 1:N sobre templates CBOR pre-extraídos en SQLite + consola integrada para el endpoint original `POST /api/huella/buscar`.
 - **Benchmarks biométricos:** Evaluación de pares genuinos vs impostores con histograma de distribución, curva FAR / FRR y estimación de EER.
 
+- **Interfaz Dark-First (Vue 3 + PrimeVue 4):** Tema oscuro tipo laboratorio biométrico activo por defecto (con botón para alternar a tema claro), gráficos SVG, retícula de coordenadas y cero dependencias externas al empaquetarse dentro del JAR.
+- **Simulador CI/CD interactivo (`/cicd`):** Consola mock persistida en SQLite pensada para evaluación docente, que permite disparar en vivo 4 escenarios (*Green Build*, *Release CD Tag*, *Fallo en test biométrico* y *Fallo TypeScript*), ver los logs de las 6 etapas (con sonda biométrica real SourceAFIS), descargar el reporte JSON e inspeccionar los workflows reales `.github/workflows/ci.yml` y `release.yml`.
+- **Presentación ejecutiva:** Deck de 12 diapositivas en tema oscuro listo para exponer en [docs/FingerLab-Presentacion.pptx](docs/FingerLab-Presentacion.pptx).
+
 ## Requisitos
 
 - **Ejecutar el JAR compilado:** Solo **Java 21**.
@@ -78,6 +82,7 @@ npm run dev
 - `POST /api/lab/experiments/augmentation-sweep` — Barrido automático de augmentaciones
 - `POST /api/lab/experiments/benchmark` — Benchmark FAR / FRR / EER por dataset
 - `GET /api/lab/experiments` · `GET /api/lab/experiments/{id}` · `DELETE /api/lab/experiments/{id}`
+- `GET /api/lab/cicd/metadata` · `GET /api/lab/cicd/runs` · `POST /api/lab/cicd/trigger` · `DELETE /api/lab/cicd/runs/{id}` — Simulador CI/CD (Mock interactivo)
 - `POST /api/huella/buscar` — Endpoint original compatible con búsqueda de usuarios en `family_and_friends`
 
 ## CI/CD (GitHub Actions)
