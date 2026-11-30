@@ -11,7 +11,8 @@ import {
   GitCompareArrows,
   RefreshCw,
   Search,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Workflow
 } from 'lucide-vue-next'
 import { formatBytes, labApi } from '@/api/labApi'
 import type { LabOverviewDto } from '@/types/lab'
@@ -250,6 +251,15 @@ onMounted(load)
               <div class="action-tile-body">
                 <div class="action-tile-title">Benchmark FAR / FRR / EER</div>
                 <div class="action-tile-desc">Evalúa genuinos vs impostores en cualquier dataset</div>
+              </div>
+              <ArrowRight :size="15" :stroke-width="1.6" class="action-arrow" />
+            </button>
+
+            <button type="button" class="action-tile" @click="router.push('/cicd')">
+              <div class="action-tile-icon"><Workflow :size="16" :stroke-width="1.6" /></div>
+              <div class="action-tile-body">
+                <div class="action-tile-title">Simulador CI/CD (Mock)</div>
+                <div class="action-tile-desc">Prueba builds exitosos, Quality Gates y Release CD en vivo</div>
               </div>
               <ArrowRight :size="15" :stroke-width="1.6" class="action-arrow" />
             </button>

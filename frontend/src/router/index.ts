@@ -38,6 +38,12 @@ const router = createRouter({
       name: 'experiments',
       component: () => import('@/views/ExperimentsView.vue'),
       meta: { title: 'Experimentos y benchmarks' }
+    },
+    {
+      path: '/cicd',
+      name: 'cicd',
+      component: () => import('@/views/CicdView.vue'),
+      meta: { title: 'Pipeline CI/CD (Simulador Mock)' }
     }
   ]
 })

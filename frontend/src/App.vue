@@ -14,7 +14,8 @@ import {
   Moon,
   Search,
   SlidersHorizontal,
-  Sun
+  Sun,
+  Workflow
 } from 'lucide-vue-next'
 import { formatBytes, labApi } from '@/api/labApi'
 import type { LabOverviewDto } from '@/types/lab'
@@ -124,6 +125,18 @@ onMounted(() => {
             >
               <FlaskConical :size="16" :stroke-width="1.6" />
               <span>Benchmarks</span>
+            </RouterLink>
+          </div>
+
+          <div class="lab-nav-group">
+            <div class="lab-nav-label">DevOps y entrega</div>
+            <RouterLink
+              to="/cicd"
+              class="lab-nav-item"
+              :class="{ active: route.path === '/cicd' }"
+            >
+              <Workflow :size="16" :stroke-width="1.6" />
+              <span>CI/CD Pipeline</span>
             </RouterLink>
           </div>
         </nav>

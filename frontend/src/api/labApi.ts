@@ -4,6 +4,8 @@ import type {
   AugmentationPreviewResponse,
   AugmentationSweepResponse,
   CatalogDatasetItem,
+  CicdMetadataDto,
+  CicdRunDto,
   CompareResponse,
   DatasetBenchmarkResponse,
   DatasetDto,
@@ -194,6 +196,29 @@ export const labApi = {
 
   deleteExperiment: (id: number) =>
     request<void>(`/api/lab/experiments/${id}`, { method: 'DELETE' }),
+
+  getCicdMetadata: () => request<CicdMetadataDto>('/api/lab/cicd/metadata'),
+
+  listCicdRuns: () => request<CicdRunDto[]>('/api/lab/cicd/runs'),
+
+  triggerCicdRun: (payload: {
+    pipelineType?: string
+    triggerEvent?: string
+    branchOrTag?: string
+    commitMessage?: string
+    scenario?: string
+    triggeredBy?: string
+  }) =>
+    request<CicdRunDto>('/api/lab/cicd/trigger', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  deleteCicdRun: (id: number) =>
+    request<void>(`/api/lab/cicd/runs/${id}`, { method: 'DELETE' }),
+
+  clearCicdRuns: () =>
+    request<void>('/api/lab/cicd/runs', { method: 'DELETE' }),
 
   searchLegacyUser: (fingerprintBase64: string) =>
     request<{

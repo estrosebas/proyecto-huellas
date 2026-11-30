@@ -408,3 +408,54 @@ export interface LabOverviewDto {
   datasets: DatasetDto[]
   recentExperiments: ExperimentSummaryDto[]
 }
+
+export interface CicdStageDto {
+  order: number
+  key: string
+  name: string
+  job: string
+  status: 'PASSED' | 'FAILED' | 'SKIPPED' | 'RUNNING' | 'PENDING'
+  durationMs: number
+  summary: string
+  logs: string[]
+}
+
+export interface CicdRunDto {
+  id: number
+  runNumber: number
+  pipelineType: 'CI' | 'RELEASE_CD' | string
+  triggerEvent: string
+  branchOrTag: string
+  commitSha: string
+  commitMessage: string
+  scenario: string
+  status: 'PASSED' | 'FAILED'
+  durationMs: number
+  artifactName: string | null
+  artifactSha256: string | null
+  triggeredBy: string
+  mockMode: boolean
+  stages: CicdStageDto[]
+  createdAt: string
+}
+
+export interface WorkflowDefinitionDto {
+  fileName: string
+  title: string
+  triggerSummary: string
+  yamlContent: string
+}
+
+export interface CicdScenarioDto {
+  code: string
+  name: string
+  description: string
+  expectedOutcome: string
+}
+
+export interface CicdMetadataDto {
+  mockMode: boolean
+  disclaimer: string
+  scenarios: CicdScenarioDto[]
+  workflows: WorkflowDefinitionDto[]
+}
