@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.example"
-version = "0.0.1-SNAPSHOT"
+version = "0.1.0"
 
 java {
 	toolchain {
@@ -20,16 +20,17 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-web")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-	
-	implementation("com.machinezoo.sourceafis:sourceafis:3.18.1")
+	implementation("org.springframework.boot:spring-boot-starter-validation")
 
-	//implementation("com.mysql:mysql-connector-j:8.4.0")
-	implementation("org.mariadb.jdbc:mariadb-java-client:3.1.4")
-	
-	
-   testImplementation("org.springframework.boot:spring-boot-starter-test")
-   testImplementation("com.h2database:h2")
-   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+	implementation("com.machinezoo.sourceafis:sourceafis:3.18.1")
+	implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-cbor")
+
+	// Embedded SQLite database
+	implementation("org.xerial:sqlite-jdbc:3.49.1.0")
+	implementation("org.hibernate.orm:hibernate-community-dialects")
+
+	testImplementation("org.springframework.boot:spring-boot-starter-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.withType<Test> {

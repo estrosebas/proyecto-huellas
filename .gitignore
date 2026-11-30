@@ -5,6 +5,18 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+### Embedded SQLite runtime data ###
+data/
+*.db
+*.db-wal
+*.db-shm
+
+### Frontend build artifacts ###
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+src/main/resources/static/
+
 ### STS ###
 .apt_generated
 .classpath

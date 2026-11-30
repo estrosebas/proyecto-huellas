@@ -1,1 +1,1 @@
-rootProject.name = "comparadorhuella"
+rootProject.name = "fingerlab"
